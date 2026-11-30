@@ -18,6 +18,10 @@ export interface CambioEstado {
   fecha: string
   autor: string
   nota?: string
+  /** Nota interna visible únicamente para personal técnico (RNF-004 / RN-007) */
+  interna?: boolean
+  /** Marca la entrada generada por una solicitud de reapertura del alumno (RF-017 / RN-004) */
+  esReapertura?: boolean
 }
 
 export interface Incidencia {

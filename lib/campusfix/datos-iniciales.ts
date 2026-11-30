@@ -35,6 +35,13 @@ export const INCIDENCIAS_INICIALES: Incidencia[] = [
         autor: "Ing. Roberto Méndez",
         nota: "Se cerró la llave de paso. Se solicitó refacción del lavabo al almacén.",
       },
+      {
+        estado: "En proceso",
+        fecha: "2026-11-18T11:20:00",
+        autor: "Ing. Roberto Méndez",
+        nota: "Diagnóstico interno: la tubería secundaria presenta corrosión; cotizar reemplazo completo con mantenimiento.",
+        interna: true,
+      },
     ],
   },
   {
