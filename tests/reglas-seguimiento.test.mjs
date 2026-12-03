@@ -5,6 +5,7 @@ import {
   aplicarReapertura,
   filtrarHistorialPorRol,
   validarReapertura,
+  validarTituloIncidencia,
 } from "../lib/campusfix/reglas-seguimiento.mjs"
 
 const incidenciaResueltaBase = {
@@ -144,4 +145,9 @@ test("CP-05 [Regresión | RF previo P3]: Cambio de estado con nota pública sigu
   assert.equal(vistaTecnico.length, 3)
   assert.equal(vistaAlumno.length, 3)
   assert.equal(vistaAlumno[2].nota, "Se instaló el nuevo empaque y se verificó presión de agua.")
+})
+test("CP-06 [Frontera | SC-01]: Rechaza títulos con menos de 5 caracteres y acepta de 5 en adelante", () => {
+  assert.equal(validarTituloIncidencia("Luz").ok, false)
+  assert.equal(validarTituloIncidencia("Foco").ok, false) // 4 caracteres (frontera inválida)
+  assert.equal(validarTituloIncidencia("Falla").ok, true)  // 5 caracteres (frontera válida)
 })
