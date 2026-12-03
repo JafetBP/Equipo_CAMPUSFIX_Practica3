@@ -1,0 +1,36 @@
+name: CI - CAMPUSFIX Pruebas y Compilación
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verificar-calidad:
+    name: Ejecutar pruebas unitarias y build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+
+      - name: 3. Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: 4. Instalar dependencias
+        run: pnpm install --no-frozen-lockfile
+
+      - name: 5. Ejecutar pruebas automatizadas (node --test)
+        run: pnpm test
+
+      - name: 6. Verificar compilación de producción (Next.js)
+        run: pnpm build
