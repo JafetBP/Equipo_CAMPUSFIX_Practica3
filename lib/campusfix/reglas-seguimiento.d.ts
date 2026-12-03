@@ -29,3 +29,9 @@ export declare function filtrarHistorialPorRol(
   historial: CambioEstado[],
   rol: Rol | undefined,
 ): CambioEstado[]
+export const MIN_CARACTERES_TITULO: number
+export const MAX_CARACTERES_TITULO: number
+
+export function validarTituloIncidencia(
+  titulo: string,
+): { ok: true } | { ok: false; error: string }

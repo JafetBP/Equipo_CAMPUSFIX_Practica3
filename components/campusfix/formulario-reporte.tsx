@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { validarTituloIncidencia } from "@/lib/campusfix/reglas-seguimiento.mjs"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { AlertCircle, Send } from "lucide-react"
@@ -54,7 +55,12 @@ const VALORES_INICIALES: Valores = {
 
 function validar(valores: Valores) {
   const errores: Partial<Record<Campo, string>> = {}
+  const resultadoTitulo = validarTituloIncidencia(valores.titulo)
+  if (!resultadoTitulo.ok) {
+    errores.titulo = resultadoTitulo.error
+  }
   for (const campo of OBLIGATORIOS) {
+    if (campo === "titulo") continue
     if (!valores[campo].trim()) errores[campo] = MENSAJES[campo]
   }
   return errores
